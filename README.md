@@ -17,7 +17,7 @@ Each folder has its own README covering the context, the design decisions and wh
 
 ## How these relate to the rest of my work
 
-The two samples come from the same client system: a WordPress portal where ~200 franchise partners manage their own profiles and report sales, and a public WordPress multisite marketing site that renders those profiles as trainer and location pages. The portal exposes the data over REST, the public site consumes it. The architecture is described on the Shompton site: [franchise websites](https://shompton.com/franchise-websites.php).
+The two samples come from the same client system: a WordPress portal where close to 300 franchise partners manage their own profiles and report sales, and a public WordPress multisite marketing site that renders those profiles as trainer and location pages. The portal exposes the data over REST, the public site consumes it. The architecture is described on the Shompton site: [franchise websites](https://shompton.com/franchise-websites.php).
 
 Other things I have built that are not in this repo because they are fully private: Salesforce-backed provider locators embedded in WordPress marketing sites, Stripe subscription billing at point of sale with multi-party notifications, Ninja Forms customizations on a submissions portal, a Next.js 16 / Postgres community app with passwordless login, and a config-driven PHP framework for building small-business sites quickly with AI-assisted tooling.
 

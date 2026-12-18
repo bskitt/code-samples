@@ -4,7 +4,7 @@ A public, read-only REST API on a WordPress portal that feeds a separate public 
 
 ## Context
 
-Around 200 partners maintain their own profiles (bio, photos, contact details, testimonials) in a WordPress portal. A separate WordPress multisite marketing site renders a page per partner and per region by calling this API at request time. The API has to be public: the data it returns is exactly what the marketing site shows to any visitor.
+Close to 300 partners maintain their own profiles (bio, photos, contact details, testimonials) in a WordPress portal. A separate WordPress multisite marketing site renders a page per partner and per region by calling this API at request time. The API has to be public: the data it returns is exactly what the marketing site shows to any visitor.
 
 The first version was just `register_rest_route` plus a `get_user_meta` dump. It worked for years until the portal server started showing CPU and memory spikes. Digging into the logs showed thousands of automated requests against the API: blank and malformed calls, plus systematic A-to-Z harvesting of every profile slug. Nothing limited any of it, and nothing was watching. The portal slowed down for the partners actually using it and the marketing site's partner pages slowed with it. This code is what I added in response, alongside a companion plugin on the marketing site that watches for the same patterns at the page level.
 
