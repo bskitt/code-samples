@@ -1,0 +1,13 @@
+{
+  "_setup": "Copy to config.json (gitignored). Adjust brand, cc, unit and default_radius per site deployment.",
+  "brand": "ExampleBrand",
+  "cc": "CA",
+  "unit": "km",
+  "default_radius": "40",
+  "google_maps_key": "GOOGLE_MAPS_BROWSER_KEY",
+  "salesforce": {
+    "client_id": "SALESFORCE_CONNECTED_APP_CLIENT_ID",
+    "client_secret": "SALESFORCE_CONNECTED_APP_CLIENT_SECRET",
+    "token_url": "https://example.my.salesforce.com/services/oauth2/token"
+  }
+}

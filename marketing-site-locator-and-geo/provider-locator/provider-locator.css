@@ -1,0 +1,426 @@
+/**
+ * Provider Locator - Styles
+ * Uses CSS variables for theme inheritance from host site
+ * 
+ * @version 1.0
+ * @author Shompton
+ */
+
+/* ============================================
+   CSS Variables - Theme Inheritance
+   ============================================ */
+#wp-custom-map {
+    /* Primary color - cascades through common variable names */
+    --pl-primary: var(--color-primary, var(--color-coral, var(--primary-color, var(--accent-color, #ffa28b))));
+    
+    /* Text colors */
+    --pl-text: var(--color-text, var(--color-black, var(--text-color, #000000)));
+    --pl-text-light: var(--color-text-light, var(--text-muted, #666666));
+    
+    /* Background */
+    --pl-bg: var(--color-background, var(--bg-color, #ffffff));
+    --pl-bg-light: var(--color-background-light, #f5f5f5);
+    
+    /* Typography */
+    --pl-font-body: var(--font-body, var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif));
+    --pl-font-heading: var(--font-heading, var(--font-serif, var(--pl-font-body)));
+    
+    /* Border radius */
+    --pl-radius: var(--border-radius, 4px);
+    
+    /* Spacing */
+    --pl-gap: 15px;
+}
+
+/* ============================================
+   Main Container
+   ============================================ */
+#wp-custom-map {
+    font-family: var(--pl-font-body);
+    color: var(--pl-text);
+    line-height: 1.5;
+}
+
+.clear {
+    clear: both;
+}
+
+/* ============================================
+   Search Controls
+   ============================================ */
+#custom-map-search {
+    margin-bottom: var(--pl-gap);
+}
+
+.custom-map-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+#wgm-location-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    flex: 1;
+}
+
+/* Address Input */
+#wgm-location {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-family: var(--pl-font-body);
+    border: 2px solid var(--pl-primary);
+    border-radius: var(--pl-radius);
+    background: var(--pl-bg);
+    color: var(--pl-text);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#wgm-location:focus {
+    border-color: var(--pl-primary);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+#wgm-location::placeholder {
+    color: var(--pl-text-light);
+}
+
+/* Radius Dropdown */
+.radius-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 2px solid var(--pl-primary);
+    border-radius: var(--pl-radius);
+    background: var(--pl-bg);
+    font-size: 14px;
+}
+
+#radius-label {
+    white-space: nowrap;
+    color: var(--pl-text);
+}
+
+#radius-value {
+    font-weight: 600;
+    color: var(--pl-primary);
+}
+
+#radius {
+    padding: 4px 8px;
+    border: 1px solid var(--pl-primary);
+    border-radius: var(--pl-radius);
+    background: var(--pl-bg);
+    color: var(--pl-text);
+    font-family: var(--pl-font-body);
+    cursor: pointer;
+}
+
+/* Buttons */
+#wgm-submit,
+#wgm-my-location {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--pl-font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 2px solid var(--pl-primary);
+    border-radius: var(--pl-radius);
+    background: var(--pl-primary);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#wgm-submit:hover,
+#wgm-my-location:hover {
+    filter: brightness(0.95);
+}
+
+#wgm-submit:active,
+#wgm-my-location:active {
+    transform: scale(0.98);
+}
+
+#wgm-my-location svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ============================================
+   Map Container
+   ============================================ */
+#custom-map-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: var(--pl-gap);
+    min-height: 500px;
+}
+
+#custom-map {
+    width: 100%;
+    height: 500px;
+    border-radius: var(--pl-radius);
+    overflow: hidden;
+}
+
+/* ============================================
+   Search Results Sidebar
+   ============================================ */
+#custom-map-search-results-wrp {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+#custom-map-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Provider Card */
+.map-right.item {
+    background: var(--pl-bg);
+    border: 1px solid #e0e0e0;
+    border-radius: var(--pl-radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.map-right.item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.map-right-padding {
+    display: flex;
+    padding: 15px;
+    gap: 12px;
+}
+
+/* Location Number Badge */
+.location-number {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pl-primary);
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Provider Info */
+.location-data {
+    flex: 1;
+    min-width: 0;
+}
+
+.location-data h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--pl-font-heading);
+    color: var(--pl-text);
+    line-height: 1.3;
+}
+
+.location-data p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--pl-text-light);
+    line-height: 1.5;
+}
+
+.location-data a {
+    color: var(--pl-primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.location-data a:hover {
+    text-decoration: underline;
+}
+
+/* No Results Message */
+.noresultemsg,
+.pl-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--pl-text-light);
+    font-size: 16px;
+}
+
+/* ============================================
+   Info Window (Map Popup)
+   ============================================ */
+.map-right.mapside {
+    padding: 10px;
+    max-width: 280px;
+}
+
+.map-right.mapside h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--pl-text);
+}
+
+.map-right.mapside p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--pl-text-light);
+    line-height: 1.5;
+}
+
+.map-right.mapside a {
+    color: var(--pl-primary);
+    text-decoration: none;
+}
+
+.map-right.mapside a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   Loading Indicator
+   ============================================ */
+.custom-map-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--pl-bg-light);
+    border-top-color: var(--pl-primary);
+    border-radius: 50%;
+    animation: pl-spin 0.8s linear infinite;
+}
+
+@keyframes pl-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   Google Places Autocomplete Dropdown
+   ============================================ */
+.pac-container {
+    font-family: var(--pl-font-body);
+    border-radius: var(--pl-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: none;
+    margin-top: 4px;
+}
+
+.pac-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-top: 1px solid #eee;
+}
+
+.pac-item:first-child {
+    border-top: none;
+}
+
+.pac-item:hover,
+.pac-item-selected {
+    background: var(--pl-bg-light);
+}
+
+.pac-icon {
+    display: none;
+}
+
+.pac-item-query {
+    font-size: 14px;
+    color: var(--pl-text);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 900px) {
+    #custom-map-container {
+        grid-template-columns: 1fr;
+    }
+    
+    #custom-map {
+        height: 400px;
+    }
+    
+    #custom-map-search-results-wrp {
+        max-height: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .custom-map-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #wgm-location-search {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    #wgm-location {
+        min-width: 100%;
+    }
+    
+    .radius-container {
+        justify-content: center;
+    }
+    
+    #wgm-submit,
+    #wgm-my-location {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    #custom-map {
+        height: 350px;
+    }
+    
+    .map-right-padding {
+        padding: 12px;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+    #custom-map-search,
+    .custom-map-loading {
+        display: none;
+    }
+    
+    #custom-map-container {
+        display: block;
+    }
+    
+    #custom-map {
+        height: auto;
+        page-break-inside: avoid;
+    }
+}
